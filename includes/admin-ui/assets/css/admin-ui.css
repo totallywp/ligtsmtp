@@ -1,0 +1,2656 @@
+/*!
+ * TotallyWP Admin UI 1.2.1
+ * Styles for plugin and theme settings pages in wp-admin.
+ * GPL-2.0-or-later
+ *
+ * Everything lives under .twpa, so nothing here reaches WordPress or another
+ * plugin. Logical properties throughout: the same file works in RTL.
+ *
+ *  1. Tokens          6. Forms             11. Tables and lists
+ *  2. Base            7. Switches          12. Overlays
+ *  3. Page layout     8. Buttons           13. Sorting and repeating
+ *  4. Feature menu    9. Feedback          14. Helpers
+ *  5. Sections       10. Navigation        15. Small screens, contrast, motion
+ */
+
+/* 1. Tokens
+   ------------------------------------------------------------------------ */
+
+.twpa {
+	/* The user's admin color scheme. WordPress sets --wp-admin-theme-color from
+	   7.0; before that the fallback is the blue of the old default scheme. */
+	--twpa-accent: var(--wp-admin-theme-color, #2271b1);
+	--twpa-accent-hover: var(--wp-admin-theme-color-darker-10, #135e96);
+	--twpa-accent-text: var(--twpa-accent);
+	--twpa-accent-tint: #f0f3fc;
+	--twpa-accent-line: #b9c4f5;
+	--twpa-on-accent: #fff;
+
+	--twpa-ink: #1e1e1e;
+	--twpa-quiet: #575757;
+	--twpa-page: #f6f6f6;
+	--twpa-panel: #fff;
+	--twpa-hover: #f3f3f3;
+	--twpa-line: #ddd;
+	--twpa-line-soft: #eee;
+	--twpa-line-control: #8a8a8a;
+
+	--twpa-good: #0a5a27;
+	--twpa-good-tint: #e8f5ec;
+	--twpa-warn: #6e4500;
+	--twpa-warn-tint: #fdf3dc;
+	--twpa-bad: #a81414;
+	--twpa-bad-strong: #cc1818;
+	--twpa-bad-tint: #fcebeb;
+	--twpa-info: #1c4a7a;
+	--twpa-info-tint: #e8f1fa;
+
+	--twpa-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	--twpa-mono: Menlo, Consolas, "Liberation Mono", monospace;
+	--twpa-text-s: 12px;
+	--twpa-text: 13px;
+	--twpa-text-m: 15px;
+	--twpa-text-l: 20px;
+
+	--twpa-1: 4px;
+	--twpa-2: 8px;
+	--twpa-3: 12px;
+	--twpa-4: 16px;
+	--twpa-5: 20px;
+	--twpa-6: 24px;
+	--twpa-7: 32px;
+
+	--twpa-radius: 4px;
+	--twpa-radius-panel: 8px;
+	--twpa-control: 40px;
+	--twpa-control-small: 32px;
+	--twpa-shadow-float: 0 2px 6px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.12);
+	--twpa-bar: var(--wp-admin--admin-bar--height, 32px);
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+
+	.twpa {
+		--twpa-accent-text: color-mix(in srgb, var(--twpa-accent) 88%, #000);
+		--twpa-accent-tint: color-mix(in srgb, var(--twpa-accent) 8%, #fff);
+		--twpa-accent-line: color-mix(in srgb, var(--twpa-accent) 36%, #fff);
+	}
+}
+
+/* 2. Base
+   ------------------------------------------------------------------------ */
+
+.twpa {
+	color: var(--twpa-ink);
+	font-family: var(--twpa-font);
+	font-size: var(--twpa-text);
+	line-height: 1.5;
+}
+
+.twpa,
+.twpa *,
+.twpa *::before,
+.twpa *::after {
+	box-sizing: border-box;
+}
+
+.twpa [hidden] {
+	display: none !important;
+}
+
+.twpa h1,
+.twpa h2,
+.twpa h3,
+.twpa h4 {
+	margin: 0;
+	padding: 0;
+	color: var(--twpa-ink);
+	font-weight: 600;
+}
+
+.twpa h1,
+.twpa h2 {
+	font-size: var(--twpa-text-l);
+	line-height: 28px;
+}
+
+.twpa h3 {
+	font-size: var(--twpa-text-m);
+	line-height: 20px;
+}
+
+.twpa h4 {
+	font-size: var(--twpa-text);
+	line-height: 20px;
+}
+
+.twpa p {
+	margin: 0;
+	font-size: inherit;
+	line-height: inherit;
+}
+
+.twpa a:not([class*="twpa-button"]) {
+	color: var(--twpa-accent-text);
+}
+
+.twpa a:not([class*="twpa-button"]):hover {
+	color: var(--twpa-ink);
+}
+
+.twpa :focus-visible {
+	border-radius: 2px;
+	box-shadow: none;
+	outline: 2px solid var(--twpa-accent);
+	outline-offset: 2px;
+}
+
+.twpa a:focus:not(:focus-visible) {
+	box-shadow: none;
+	outline: 0;
+}
+
+.twpa code {
+	padding: 2px 5px;
+	border-radius: var(--twpa-radius);
+	background: var(--twpa-hover);
+	font-family: var(--twpa-mono);
+	font-size: var(--twpa-text-s);
+}
+
+.twpa .twpa-icon {
+	flex: none;
+	width: 18px;
+	height: 18px;
+	vertical-align: -4px;
+}
+
+.twpa .twpa-quiet {
+	color: var(--twpa-quiet);
+}
+
+/* 3. Page layout
+   ------------------------------------------------------------------------ */
+
+/* The page reaches the edges: the body class comes from enqueue(). */
+.twpa-admin-page #wpbody-content {
+	padding-block-end: 0;
+}
+
+.twpa-admin-page #wpfooter {
+	display: none;
+}
+
+.twpa.twpa-page {
+	/* Something floating above it, such as a line of another plugin, must not make it narrow. */
+	clear: both;
+	display: flex;
+	flex-direction: column;
+	min-height: calc(100vh - var(--twpa-bar));
+	margin-inline-start: -20px;
+	background: var(--twpa-page);
+}
+
+.twpa .twpa-header {
+	padding: 20px 32px 18px;
+	border-block-end: 1px solid var(--twpa-line);
+	background: var(--twpa-panel);
+}
+
+.twpa .twpa-header.has-tabs {
+	padding-block-end: 0;
+}
+
+.twpa .twpa-header__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 16px;
+}
+
+.twpa .twpa-header__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 20px;
+	margin: 0;
+	margin-inline-start: auto;
+	padding: 0;
+	list-style: none;
+}
+
+.twpa .twpa-header__links li {
+	margin: 0;
+}
+
+.twpa .twpa-header__text {
+	max-width: 680px;
+	margin-block-start: 4px;
+	color: var(--twpa-quiet);
+}
+
+/* Menu beside content. */
+.twpa .twpa-layout {
+	display: flex;
+	flex: 1;
+	align-items: stretch;
+	min-width: 0;
+}
+
+.twpa .twpa-content {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.twpa form.twpa-content,
+.twpa .twpa-content > form {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	margin: 0;
+}
+
+.twpa .twpa-body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: var(--twpa-6);
+	min-width: 0;
+	padding: 28px 32px 36px;
+}
+
+.twpa .twpa-body > .wp-header-end {
+	display: none;
+}
+
+.twpa .twpa-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 10px;
+}
+
+.twpa .twpa-title__end {
+	margin-inline-start: auto;
+}
+
+.twpa .twpa-title p {
+	flex: 0 0 100%;
+	color: var(--twpa-quiet);
+}
+
+.twpa .twpa-savebar {
+	z-index: 5;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin-block-start: auto;
+	padding: 12px 32px;
+	border-block-start: 1px solid var(--twpa-line);
+	background: var(--twpa-panel);
+}
+
+.twpa .twpa-savebar__status {
+	color: var(--twpa-quiet);
+}
+
+.twpa .twpa-savebar > .twpa-savebar__end {
+	margin-inline-start: auto;
+}
+
+/* A setup asks a little at a time, so its lines stay short. */
+.twpa .twpa-body--narrow > * {
+	width: 100%;
+	max-width: 760px;
+}
+
+@media (min-width: 783px) and (min-height: 600px) {
+
+	.twpa .twpa-savebar {
+		position: sticky;
+		inset-block-end: 0;
+	}
+}
+
+/* 4. Feature menu
+   ------------------------------------------------------------------------ */
+
+.twpa .twpa-menu {
+	flex: none;
+	width: 240px;
+	border-inline-end: 1px solid var(--twpa-line);
+	background: var(--twpa-panel);
+}
+
+.twpa .twpa-menu__pane {
+	padding-block: 16px;
+}
+
+/* Scrolls by itself: a long menu is taller than most screens. */
+@media (min-width: 783px) {
+
+	.twpa .twpa-menu__pane {
+		position: sticky;
+		inset-block-start: var(--twpa-bar);
+		max-height: calc(100vh - var(--twpa-bar));
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		scrollbar-width: thin;
+	}
+}
+
+.twpa .twpa-menu__search {
+	margin: 0 16px 10px;
+}
+
+.twpa .twpa-menu__search .twpa-input {
+	min-height: 36px;
+	height: 36px;
+	max-width: none;
+}
+
+.twpa .twpa-menu ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.twpa .twpa-menu li {
+	margin: 0;
+}
+
+.twpa .twpa-menu__group {
+	margin: 0;
+	padding: 14px 16px 4px;
+	color: #666;
+	font-size: var(--twpa-text-s);
+	line-height: 16px;
+}
+
+.twpa .twpa-menu a {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 30px;
+	padding: 4px 16px;
+	color: var(--twpa-ink);
+	line-height: 18px;
+	text-decoration: none;
+}
+
+.twpa .twpa-menu a > span:first-child {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.twpa .twpa-menu a:hover {
+	background: var(--twpa-hover);
+	color: var(--twpa-ink);
+}
+
+.twpa .twpa-menu a:focus-visible {
+	outline-offset: -2px;
+}
+
+.twpa .twpa-menu a[aria-current] {
+	background: var(--twpa-accent-tint);
+	box-shadow: inset 3px 0 0 var(--twpa-accent);
+	font-weight: 600;
+}
+
+[dir="rtl"] .twpa .twpa-menu a[aria-current] {
+	box-shadow: inset -3px 0 0 var(--twpa-accent);
+}
+
+.twpa .twpa-menu a .twpa-badge,
+.twpa .twpa-menu__meta {
+	flex: none;
+	margin-inline-start: auto;
+}
+
+.twpa .twpa-menu__meta {
+	color: var(--twpa-quiet);
+	font-size: var(--twpa-text-s);
+	font-weight: 400;
+}
+
+.twpa .twpa-menu__end {
+	margin-block-start: 12px;
+	padding-block-start: 8px;
+	border-block-start: 1px solid var(--twpa-line-soft);
+}
+
+.twpa .twpa-menu__none {
+	padding: 8px 16px;
+	color: var(--twpa-quiet);
+}
+
+.twpa .twpa-menu__toggle {
+	display: none;
+}
+
+/* 5. Sections and panels
+   ------------------------------------------------------------------------ */
+
+.twpa .twpa-section {
+	display: flex;
+	flex-direction: column;
+	gap: var(--twpa-3);
+	min-width: 0;
+}
+
+/* The name belongs to the panel under it, not to the one above. */
+.twpa * + .twpa-section {
+	margin-block-start: var(--twpa-2);
+}
+
+.twpa .twpa-section__intro p {
+	max-width: 76ch;
+	margin-block-start: 2px;
+	color: var(--twpa-quiet);
+}
+
+.twpa .twpa-section__main {
+	display: flex;
+	flex-direction: column;
+	gap: var(--twpa-4);
+	min-width: 0;
+}
+
+.twpa .twpa-panel {
+	min-width: 0;
+	border: 1px solid var(--twpa-line);
+	border-radius: var(--twpa-radius-panel);
+	background: var(--twpa-panel);
+}
+
+.twpa .twpa-panel--narrow {
+	max-width: 760px;
+}
+
+.twpa .twpa-panel__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 4px 12px;
+	padding: 16px 20px 12px;
+}
+
+.twpa .twpa-panel__head + * {
+	border-block-start: 1px solid var(--twpa-line-soft);
+}
+
+.twpa .twpa-panel__body {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: 20px 24px;
+}
+
+.twpa .twpa-panel__foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	padding: 12px 24px;
+	border-block-start: 1px solid var(--twpa-line-soft);
+}
+
+.twpa .twpa-panel__body + .twpa-panel__body,
+.twpa .twpa-field + .twpa-panel__body,
+.twpa .twpa-panel__body + .twpa-field {
+	border-block-start: 1px solid var(--twpa-line-soft);
+}
+
+.twpa .twpa-panel--danger {
+	border-color: #e8b4b4;
+}
+
+.twpa .twpa-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+	gap: var(--twpa-4);
+}
+
+/* Two columns of panels, for a page of switches. */
+.twpa .twpa-board {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--twpa-6);
+	align-items: start;
+}
+
+.twpa .twpa-board__column {
+	display: flex;
+	flex-direction: column;
+	gap: var(--twpa-6);
+	min-width: 0;
+}
+
+.twpa .twpa-feature {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	gap: 3px 16px;
+	align-items: center;
+	padding: 13px 20px 14px;
+	border-block-start: 1px solid var(--twpa-line-soft);
+}
+
+.twpa .twpa-feature:first-child {
+	border-block-start: 0;
+}
+
+.twpa .twpa-feature__name {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px 8px;
+	font-weight: 600;
+}
+
+.twpa .twpa-feature__name label {
+	cursor: pointer;
+}
+
+.twpa .twpa-feature .twpa-switch {
+	grid-column: 3;
+}
+
+.twpa .twpa-feature__text {
+	grid-column: 1 / -1;
+	padding-inline-end: 52px;
+	color: var(--twpa-quiet);
+}
+
+.twpa .twpa-feature .twpa-notice {
+	grid-column: 1 / -1;
+	margin-block-start: 6px;
+}
+
+/* A page whose link points here: Features#polls. */
+.twpa .twpa-feature:target,
+.twpa .twpa-feature:has(:target) {
+	border-radius: var(--twpa-radius-panel);
+	box-shadow: inset 0 0 0 2px var(--twpa-accent);
+	scroll-margin-block: 110px;
+}
+
+/* 6. Forms
+   ------------------------------------------------------------------------ */
+
+.twpa .twpa-field {
+	min-width: 0;
+	margin: 0;
+	padding: 20px 24px;
+	border: 0;
+}
+
+.twpa .twpa-reveal + .twpa-field,
+.twpa .twpa-field + .twpa-field {
+	border-block-start: 1px solid var(--twpa-line-soft);
+}
+
+.twpa .twpa-panel__body > .twpa-field,
+.twpa .twpa-grid > .twpa-field {
+	padding: 0;
+	border: 0;
+}
+
+.twpa .twpa-label {
+	display: block;
+	margin: 0 0 8px;
+	padding: 0;
+	color: var(--twpa-ink);
+	font-size: var(--twpa-text);
+	font-weight: 600;
+}
+
+/* A legend stands on the border of its fieldset; floating puts it inside. */
+.twpa fieldset.twpa-field > legend {
+	float: inline-start;
+	width: 100%;
+}
+
+.twpa fieldset.twpa-field > legend + * {
+	clear: both;
+}
+
+.twpa .twpa-label__optional {
+	color: var(--twpa-quiet);
+	font-weight: 400;
+}
+
+.twpa .twpa-help {
+	margin-block-start: 8px;
+	color: var(--twpa-quiet);
+}
+
+.twpa .twpa-error {
+	display: flex;
+	gap: 6px;
+	align-items: flex-start;
+	margin-block-start: 8px;
+	color: var(--twpa-bad);
+}
+
+.twpa .twpa-control-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+}
+
+.twpa .twpa-control-row > .twpa-input {
+	flex: 0 1 320px;
+}
+
+.twpa .twpa-control-row > .twpa-input--small {
+	flex: none;
+}
+
+.twpa .twpa-input {
+	width: 100%;
+	max-width: 320px;
+	height: var(--twpa-control);
+	min-height: var(--twpa-control);
+	margin: 0;
+	padding: 0 12px;
+	border: 1px solid var(--twpa-line-control);
+	border-radius: var(--twpa-radius);
+	background-color: #fff;
+	box-shadow: none;
+	color: var(--twpa-ink);
+	font-family: inherit;
+	font-size: var(--twpa-text);
+	line-height: normal;
+}
+
+.twpa .twpa-input::placeholder {
+	color: #707070;
+	opacity: 1;
+}
+
+.twpa .twpa-input:focus {
+	border-color: var(--twpa-accent);
+	border-radius: var(--twpa-radius);
+	box-shadow: 0 0 0 1px var(--twpa-accent);
+	outline: 2px solid transparent;
+}
+
+.twpa select.twpa-input {
+	padding-inline: 12px 32px;
+	-webkit-appearance: none;
+	appearance: none;
+	background-image: linear-gradient(45deg, transparent 50%, var(--twpa-ink) 50%), linear-gradient(-45deg, transparent 50%, var(--twpa-ink) 50%);
+	background-position: right 17px center, right 12px center;
+	background-repeat: no-repeat;
+	background-size: 5px 5px;
+}
+
+[dir="rtl"] .twpa select.twpa-input {
+	background-position: left 12px center, left 17px center;
+}
+
+.twpa select.twpa-input[multiple] {
+	height: auto;
+	padding: 6px;
+	background-image: none;
+}
+
+.twpa textarea.twpa-input {
+	max-width: 560px;
+	height: auto;
+	min-height: 96px;
+	padding: 9px 12px;
+	line-height: 1.5;
+	resize: vertical;
+}
+
+.twpa .twpa-input--small {
+	width: 88px;
+	max-width: 88px;
+}
+
+.twpa .twpa-input--full {
+	max-width: none;
+}
+
+.twpa .twpa-input--code {
+	font-family: var(--twpa-mono);
+	font-size: var(--twpa-text-s);
+}
+
+.twpa .twpa-input[aria-invalid="true"] {
+	border-color: var(--twpa-bad-strong);
+	box-shadow: 0 0 0 1px var(--twpa-bad-strong);
+}
+
+.twpa .twpa-input:disabled,
+.twpa .twpa-input[readonly] {
+	border-color: var(--twpa-line);
+	background-color: var(--twpa-page);
+	color: var(--twpa-quiet);
+	opacity: 1;
+}
+
+.twpa input[type="color"].twpa-input {
+	width: 56px;
+	padding: 4px;
+	cursor: pointer;
+}
+
+/* An input with something fixed to it: a unit, a prefix, a button. */
+.twpa .twpa-group {
+	display: flex;
+	width: 100%;
+	max-width: 320px;
+}
+
+.twpa .twpa-group--small {
+	width: auto;
+	max-width: 180px;
+}
+
+.twpa .twpa-group > .twpa-input {
+	flex: 1;
+	width: auto;
+	min-width: 0;
+	max-width: none;
+}
+
+.twpa .twpa-group > :not(:first-child) {
+	border-start-start-radius: 0;
+	border-end-start-radius: 0;
+	margin-inline-start: -1px;
+}
+
+.twpa .twpa-group > :not(:last-child) {
+	border-start-end-radius: 0;
+	border-end-end-radius: 0;
+}
+
+.twpa .twpa-group > .twpa-input:focus,
+.twpa .twpa-group > .twpa-input[aria-invalid="true"] {
+	z-index: 1;
+}
+
+.twpa .twpa-group__add {
+	display: flex;
+	flex: none;
+	align-items: center;
+	padding: 0 12px;
+	border: 1px solid var(--twpa-line-control);
+	border-radius: var(--twpa-radius);
+	background: var(--twpa-page);
+	color: var(--twpa-quiet);
+}
+
+.twpa .twpa-group > .twpa-button {
+	border-color: var(--twpa-line-control);
+}
+
+/* Checkbox and radio */
+.twpa .twpa-choice {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	margin: 0;
+	cursor: pointer;
+}
+
+.twpa .twpa-choice__text {
+	min-width: 0;
+}
+
+.twpa .twpa-choice__text strong {
+	display: block;
+	font-weight: 600;
+}
+
+.twpa .twpa-choice__text small {
+	display: block;
+	color: var(--twpa-quiet);
+	font-size: var(--twpa-text);
+}
+
+.twpa .twpa-choices {
+	display: flex;
+	flex-direction: column;
+	gap: 11px;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.twpa .twpa-choices--columns {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+	gap: 12px 24px;
+}
+
+.twpa input[type="checkbox"].twpa-check,
+.twpa input[type="radio"].twpa-check {
+	-webkit-appearance: none;
+	appearance: none;
+	display: inline-grid;
+	flex: none;
+	place-content: center;
+	width: 18px;
+	min-width: 18px;
+	height: 18px;
+	margin: 1px 0 0;
+	padding: 0;
+	border: 1px solid #757575;
+	border-radius: 3px;
+	background: #fff;
+	box-shadow: none;
+	cursor: pointer;
+}
+
+.twpa input[type="radio"].twpa-check {
+	border-radius: 50%;
+}
+
+.twpa input[type="checkbox"].twpa-check::before,
+.twpa input[type="radio"].twpa-check::before {
+	content: "";
+	float: none;
+	width: 10px;
+	height: 5px;
+	margin: -3px 0 0;
+	border: solid var(--twpa-on-accent);
+	border-width: 0 0 2px 2px;
+	border-radius: 0;
+	background: none;
+	opacity: 0;
+	transform: rotate(-45deg);
+}
+
+.twpa input[type="radio"].twpa-check::before {
+	width: 8px;
+	height: 8px;
+	margin: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--twpa-on-accent);
+	transform: none;
+}
+
+.twpa input[type="checkbox"].twpa-check:checked,
+.twpa input[type="checkbox"].twpa-check:indeterminate,
+.twpa input[type="radio"].twpa-check:checked {
+	border-color: var(--twpa-accent);
+	background: var(--twpa-accent);
+}
+
+.twpa input[type="checkbox"].twpa-check:checked::before,
+.twpa input[type="checkbox"].twpa-check:indeterminate::before,
+.twpa input[type="radio"].twpa-check:checked::before {
+	opacity: 1;
+}
+
+.twpa input[type="checkbox"].twpa-check:indeterminate::before {
+	height: 0;
+	margin: 0;
+	border-width: 0 0 2px;
+	transform: none;
+}
+
+.twpa input[type="checkbox"]:focus-visible,
+.twpa input[type="radio"]:focus-visible {
+	box-shadow: none;
+	outline: 2px solid var(--twpa-accent);
+	outline-offset: 2px;
+}
+
+.twpa input[type="radio"].twpa-check:focus-visible {
+	border-radius: 50%;
+}
+
+.twpa input:disabled,
+.twpa .twpa-choice:has(input:disabled) {
+	cursor: not-allowed;
+}
+
+.twpa .twpa-choice:has(input:disabled) .twpa-choice__text strong,
+.twpa .twpa-choice:has(input:disabled) .twpa-choice__text {
+	color: var(--twpa-quiet);
+}
+
+.twpa input[type="checkbox"]:disabled,
+.twpa input[type="radio"]:disabled {
+	opacity: 0.55;
+}
+
+/* Radio buttons as cards */
+.twpa .twpa-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+	gap: 12px;
+}
+
+.twpa .twpa-cards .twpa-choice {
+	padding: 14px 16px;
+	border: 1px solid var(--twpa-line);
+	border-radius: var(--twpa-radius-panel);
+}
+
+.twpa .twpa-cards .twpa-choice:hover {
+	border-color: var(--twpa-line-control);
+}
+
+.twpa .twpa-cards .twpa-choice:has(:checked) {
+	border-color: var(--twpa-accent);
+	background: var(--twpa-accent-tint);
+	box-shadow: 0 0 0 1px var(--twpa-accent);
+}
+
+/* Segmented control: radio buttons in one bar */
+.twpa .twpa-segmented {
+	display: inline-flex;
+	max-width: 100%;
+	margin: 0;
+	padding: 3px;
+	overflow-x: auto;
+	border: 0;
+	border-radius: 6px;
+	background: #e9e9e9;
+}
+
+.twpa .twpa-segmented label {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-height: 32px;
+	padding: 0 14px;
+	border-radius: var(--twpa-radius);
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.twpa .twpa-segmented input[type="radio"] {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.twpa .twpa-segmented label:has(:checked) {
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+	font-weight: 600;
+}
+
+.twpa .twpa-segmented label:has(:focus-visible) {
+	outline: 2px solid var(--twpa-accent);
+	outline-offset: -1px;
+}
+
+.twpa input[type="range"].twpa-range {
+	flex: 0 1 260px;
+	width: 100%;
+	max-width: 260px;
+	height: 24px;
+	margin: 0;
+	accent-color: var(--twpa-accent);
+	cursor: pointer;
+}
+
+.twpa .twpa-output {
+	min-width: 3.5em;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+}
+
+/* 7. Switches
+   ------------------------------------------------------------------------ */
+
+.twpa input[type="checkbox"].twpa-switch {
+	-webkit-appearance: none;
+	appearance: none;
+	position: relative;
+	display: inline-block;
+	flex: none;
+	width: 36px;
+	min-width: 36px;
+	height: 20px;
+	margin: 0;
+	padding: 0;
+	border: 1px solid #757575;
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: none;
+	cursor: pointer;
+	transition: background-color 0.1s ease-out, border-color 0.1s ease-out;
+}
+
+.twpa input[type="checkbox"].twpa-switch::before,
+.twpa input[type="checkbox"].twpa-switch:checked::before {
+	content: "";
+	position: absolute;
+	inset-block-start: 3px;
+	inset-inline-start: 3px;
+	float: none;
+	width: 12px;
+	height: 12px;
+	margin: 0;
+	border-radius: 50%;
+	background: #757575;
+	transition: inset-inline-start 0.1s ease-out;
+}
+
+.twpa input[type="checkbox"].twpa-switch:checked {
+	border-color: var(--twpa-accent);
+	background: var(--twpa-accent);
+}
+
+.twpa input[type="checkbox"].twpa-switch:checked::before {
+	inset-inline-start: 19px;
+	background: var(--twpa-on-accent);
+}
+
+.twpa input[type="checkbox"].twpa-switch:focus-visible {
+	border-radius: 10px;
+}
+
+/* What a switch or a choice opens. Only closed where scripts run. */
+.js .twpa .twpa-reveal[data-closed] {
+	display: none;
+}
+
+.twpa .twpa-reveal {
+	border-block-start: 1px solid var(--twpa-line-soft);
+}
+
+/* A line with a switch, whose settings open under it. */
+.twpa .twpa-fold + .twpa-fold,
+.twpa .twpa-fold + .twpa-field,
+.twpa .twpa-field + .twpa-fold {
+	border-block-start: 1px solid var(--twpa-line-soft);
+}
+
+.twpa .twpa-fold__head {
+	display: flex;
+	gap: 4px 12px;
+	align-items: center;
+	min-height: 46px;
+	padding: 6px 16px 6px 24px;
+}
+
+.twpa .twpa-fold__head > .twpa-field {
+	flex: 1 1 auto;
+	padding: 0;
+}
+
+/* The sentence stands beside the name. */
+.twpa .twpa-fold__head .twpa-choice {
+	align-items: center;
+}
+
+.twpa .twpa-fold__head .twpa-choice__text {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 10px;
+}
+
+.twpa .twpa-fold__status {
+	display: flex;
+	flex: none;
+	font-size: var(--twpa-text-s);
+}
+
+/* Without the script the settings of what is on are open. */
+.twpa .twpa-fold__head > .twpa-fold__toggle {
+	display: none;
+	padding: 0 8px;
+}
+
+.js .twpa .twpa-fold__head > .twpa-fold__toggle {
+	display: inline-flex;
+}
+
+.twpa .twpa-fold__toggle::after {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border: solid currentcolor;
+	border-width: 0 1.5px 1.5px 0;
+	transform: translateY(-2px) rotate(45deg);
+}
+
+.twpa .twpa-fold__toggle[aria-expanded="true"]::after {
+	transform: translateY(2px) rotate(-135deg);
+}
+
+/* What is off has nothing to open and nothing to say. */
+.twpa .twpa-fold__head:has(.twpa-switch:not(:checked)) > .twpa-fold__status,
+.js .twpa .twpa-fold__head:has(.twpa-switch:not(:checked)) > .twpa-fold__toggle {
+	display: none;
+}
+
+.twpa .twpa-fold > .twpa-reveal {
+	border: 0;
+}
+
+.twpa .twpa-fold__settings {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: 16px 24px;
+	border-block-start: 1px solid var(--twpa-line-soft);
+	background: var(--twpa-page);
+}
+
+.twpa .twpa-fold__settings[hidden] {
+	display: none;
+}
+
+.twpa .twpa-fold__settings > .twpa-field,
+.twpa .twpa-fold__settings > .twpa-item,
+.twpa .twpa-fold__settings > .twpa-reveal,
+.twpa .twpa-fold__settings > .twpa-reveal > .twpa-field {
+	padding: 0;
+	border: 0;
+}
+
+.twpa .twpa-fold:last-child > .twpa-reveal > .twpa-fold__settings {
+	border-end-start-radius: var(--twpa-radius-panel);
+	border-end-end-radius: var(--twpa-radius-panel);
+}
+
+/* 8. Buttons
+   ------------------------------------------------------------------------ */
+
+.twpa .twpa-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: var(--twpa-control);
+	margin: 0;
+	padding: 0 16px;
+	border: 1px solid transparent;
+	border-radius: var(--twpa-radius);
+	background: none;
+	box-shadow: none;
+	color: var(--twpa-accent-text);
+	font-family: inherit;
+	font-size: var(--twpa-text);
+	font-weight: 500;
+	line-height: 1.3;
+	text-align: center;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.twpa .twpa-button:hover {
+	background: var(--twpa-accent-tint);
+	color: var(--twpa-accent-text);
+}
+
+.twpa .twpa-button:focus-visible {
+	border-radius: var(--twpa-radius);
+}
+
+.twpa .twpa-button--primary {
+	background: var(--twpa-accent);
+	color: var(--twpa-on-accent);
+}
+
+.twpa .twpa-button--primary:hover {
+	background: var(--twpa-accent-hover);
+	color: var(--twpa-on-accent);
+}
+
+.twpa .twpa-button--secondary {
+	border-color: var(--twpa-accent);
+	background: #fff;
+}
+
+.twpa .twpa-button--danger {
+	border-color: var(--twpa-bad-strong);
+	background: #fff;
+	color: var(--twpa-bad);
+}
+
+.twpa .twpa-button--danger:hover {
+	background: var(--twpa-bad-tint);
+	color: var(--twpa-bad);
+}
+
+.twpa .twpa-button--danger-solid,
+.twpa .twpa-button--danger-solid:hover {
+	background: var(--twpa-bad-strong);
+	color: #fff;
+}
+
+.twpa .twpa-button--danger-solid:hover {
+	background: var(--twpa-bad);
+}
+
+.twpa .twpa-button--small {
+	min-height: var(--twpa-control-small);
+	padding: 0 12px;
+}
+
+.twpa .twpa-button--icon {
+	width: var(--twpa-control);
+	padding: 0;
+}
+
+.twpa .twpa-button--icon.twpa-button--small {
+	width: var(--twpa-control-small);
+}
+
+.twpa .twpa-button:disabled,
+.twpa .twpa-button[aria-disabled="true"] {
+	border-color: transparent;
+	background: #e6e6e6;
+	color: #636363;
+	cursor: default;
+}
+
+.twpa .twpa-button.is-busy {
+	cursor: progress;
+}
+
+.twpa .twpa-button-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+}
+
+/* 9. Feedback
+   ------------------------------------------------------------------------ */
+
+.twpa .twpa-notice {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	padding: 10px 14px;
+	border-radius: var(--twpa-radius);
+	background: var(--twpa-info-tint);
+	color: var(--twpa-info);
+}
+
+.twpa .twpa-notice__text {
+	flex: 1;
+	min-width: 0;
+}
+
+.twpa .twpa-notice__text strong {
+	display: block;
+}
+
+.twpa .twpa-notice a:not([class*="twpa-button"]) {
+	color: inherit;
+}
+
+.twpa .twpa-notice--good {
+	background: var(--twpa-good-tint);
+	color: var(--twpa-good);
+}
+
+.twpa .twpa-notice--warn {
+	background: var(--twpa-warn-tint);
+	color: var(--twpa-warn);
+}
+
+.twpa .twpa-notice--bad {
+	background: var(--twpa-bad-tint);
+	color: var(--twpa-bad);
+}
+
+.twpa .twpa-notice__close {
+	display: grid;
+	flex: none;
+	place-content: center;
+	width: 28px;
+	height: 28px;
+	margin: -4px;
+	margin-inline-end: -8px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	cursor: pointer;
+}
+
+/* WordPress and other plugins print these: they land under .wp-header-end. */
+.twpa .twpa-body > .notice,
+.twpa .twpa-body > .updated,
+.twpa .twpa-body > .error {
+	margin: 0;
+}
+
+.twpa .twpa-body > .notice p {
+	margin: 0.5em 0;
+	padding: 2px;
+}
+
+.twpa .twpa-badge {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 5px;
+	padding: 1px 7px;
+	border: 1px solid transparent;
+	border-radius: var(--twpa-radius);
+	background: #ececec;
+	color: #4a4a4a;
+	font-size: var(--twpa-text-s);
+	font-weight: 500;
+	line-height: 18px;
+	white-space: nowrap;
+}
+
+.twpa .twpa-badge--good {
+	background: var(--twpa-good-tint);
+	color: var(--twpa-good);
+}
+
+.twpa .twpa-badge--warn {
+	background: var(--twpa-warn-tint);
+	color: var(--twpa-warn);
+}
+
+.twpa .twpa-badge--bad {
+	background: var(--twpa-bad-tint);
+	color: var(--twpa-bad);
+}
+
+.twpa .twpa-badge--info {
+	background: var(--twpa-info-tint);
+	color: var(--twpa-info);
+}
+
+.twpa .twpa-badge--pro {
+	padding: 0 5px;
+	border-color: var(--twpa-accent-line);
+	background: #fff;
+	color: var(--twpa-accent-text);
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 16px;
+}
+
+.twpa .twpa-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-weight: 500;
+}
+
+.twpa .twpa-status--good {
+	color: var(--twpa-good);
+}
+
+.twpa .twpa-status--warn {
+	color: var(--twpa-warn);
+}
+
+.twpa .twpa-status--bad {
+	color: var(--twpa-bad);
+}
+
+.twpa .twpa-progress__head {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	margin-block-end: 6px;
+}
+
+.twpa progress.twpa-progress__bar {
+	-webkit-appearance: none;
+	appearance: none;
+	display: block;
+	width: 100%;
+	height: 8px;
+	overflow: hidden;
+	border: 0;
+	border-radius: 4px;
+	background: #e4e4e4;
+	color: var(--twpa-accent);
+}
+
+.twpa .twpa-progress__bar::-webkit-progress-bar {
+	background: #e4e4e4;
+}
+
+.twpa .twpa-progress__bar::-webkit-progress-value {
+	border-radius: 4px;
+	background: var(--twpa-accent);
+}
+
+.twpa .twpa-progress__bar::-moz-progress-bar {
+	border-radius: 4px;
+	background: var(--twpa-accent);
+}
+
+.twpa .twpa-spinner {
+	display: inline-block;
+	flex: none;
+	width: 16px;
+	height: 16px;
+	border: 2px solid currentcolor;
+	border-inline-end-color: transparent;
+	border-radius: 50%;
+	animation: twpa-spin 0.8s linear infinite;
+}
+
+@keyframes twpa-spin {
+
+	to {
+		transform: rotate(1turn);
+	}
+}
+
+.twpa .twpa-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	padding: 40px 24px;
+	text-align: center;
+}
+
+.twpa .twpa-empty .twpa-icon {
+	width: 32px;
+	height: 32px;
+	margin-block-end: 6px;
+	color: var(--twpa-quiet);
+}
+
+.twpa .twpa-empty p {
+	max-width: 420px;
+	color: var(--twpa-quiet);
+}
+
+.twpa .twpa-empty .twpa-button-row {
+	margin-block-start: 12px;
+}
+
+.twpa.twpa-toasts {
+	position: fixed;
+	z-index: 100100;
+	inset-block-end: 24px;
+	inset-inline-end: 24px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	width: min(360px, calc(100vw - 32px));
+	pointer-events: none;
+}
+
+.twpa .twpa-toast {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	padding: 10px 14px;
+	border-radius: 6px;
+	background: var(--twpa-ink);
+	box-shadow: var(--twpa-shadow-float);
+	color: #fff;
+	pointer-events: auto;
+}
+
+.twpa .twpa-toast > span {
+	flex: 1;
+	min-width: 0;
+}
+
+.twpa .twpa-toast--bad {
+	background: #8f1010;
+}
+
+.twpa .twpa-toast button {
+	flex: none;
+	min-height: 28px;
+	padding: 0 6px;
+	border: 0;
+	background: none;
+	color: #fff;
+	font: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+
+.twpa .twpa-toast button:focus-visible {
+	outline-color: #fff;
+	outline-offset: 0;
+}
+
+/* 10. Navigation
+   ------------------------------------------------------------------------ */
+
+.twpa .twpa-tabs {
+	display: flex;
+	gap: 4px;
+	margin: 12px -12px 0;
+	padding: 0;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.twpa .twpa-tabs a,
+.twpa .twpa-tabs button {
+	flex: none;
+	margin: 0;
+	padding: 12px;
+	border: 0;
+	background: none;
+	color: var(--twpa-ink);
+	font: inherit;
+	line-height: 20px;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.twpa .twpa-tabs a:hover,
+.twpa .twpa-tabs button:hover {
+	box-shadow: inset 0 -3px 0 var(--twpa-line);
+}
+
+.twpa .twpa-tabs [aria-current],
+.twpa .twpa-tabs [aria-selected="true"] {
+	box-shadow: inset 0 -3px 0 var(--twpa-accent) !important;
+	font-weight: 600;
+}
+
+.twpa .twpa-tabs :focus-visible {
+	outline-offset: -3px;
+}
+
+.twpa .twpa-panel > .twpa-tabs {
+	margin: 0;
+	padding-inline: 12px;
+	border-block-end: 1px solid var(--twpa-line-soft);
+}
+
+.twpa .twpa-pagination {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+}
+
+.twpa .twpa-pagination a,
+.twpa .twpa-pagination span {
+	display: grid;
+	place-content: center;
+	min-width: 32px;
+	min-height: 32px;
+	padding: 0 8px;
+	border-radius: var(--twpa-radius);
+	text-decoration: none;
+}
+
+.twpa .twpa-pagination a:hover {
+	background: var(--twpa-accent-tint);
+}
+
+.twpa .twpa-pagination [aria-current] {
+	background: var(--twpa-ink);
+	color: #fff;
+}
+
+.twpa .twpa-steps {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: twpa-step;
+}
+
+.twpa .twpa-steps li {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	color: var(--twpa-quiet);
+	counter-increment: twpa-step;
+}
+
+.twpa .twpa-steps li::before {
+	content: counter(twpa-step);
+	display: grid;
+	flex: none;
+	place-content: center;
+	width: 24px;
+	height: 24px;
+	border: 1px solid var(--twpa-line-control);
+	border-radius: 50%;
+	font-size: var(--twpa-text-s);
+}
+
+.twpa .twpa-steps [aria-current] {
+	color: var(--twpa-ink);
+	font-weight: 600;
+}
+
+.twpa .twpa-steps [aria-current]::before {
+	border-color: var(--twpa-accent);
+	background: var(--twpa-accent);
+	color: var(--twpa-on-accent);
+}
+
+.twpa .twpa-steps .is-done::before {
+	content: "\2713";
+	border-color: var(--twpa-good);
+	color: var(--twpa-good);
+}
+
+/* Steps under each other, where the feature menu is later. */
+.twpa .twpa-stepmenu {
+	flex: none;
+	width: 240px;
+	padding-block: 16px;
+	border-inline-end: 1px solid var(--twpa-line);
+	background: var(--twpa-panel);
+}
+
+.twpa .twpa-stepmenu__phone {
+	display: none;
+}
+
+.twpa .twpa-steps--side {
+	flex-direction: column;
+	gap: 0;
+}
+
+.twpa .twpa-steps--side li {
+	align-items: flex-start;
+	padding: 9px 16px;
+	line-height: 20px;
+}
+
+.twpa .twpa-steps--side li::before {
+	width: 20px;
+	height: 20px;
+	line-height: 1;
+}
+
+.twpa .twpa-steps--side [aria-current] {
+	background: var(--twpa-accent-tint);
+	box-shadow: inset 3px 0 0 var(--twpa-accent);
+}
+
+.rtl .twpa .twpa-steps--side [aria-current] {
+	box-shadow: inset -3px 0 0 var(--twpa-accent);
+}
+
+.twpa .twpa-steps--side small {
+	display: block;
+	color: var(--twpa-quiet);
+	font-size: var(--twpa-text-s);
+	font-weight: 400;
+	line-height: 16px;
+}
+
+.twpa .twpa-steps .is-done {
+	color: var(--twpa-ink);
+}
+
+.twpa .twpa-steps--side a:not(:hover) {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* A row of a panel: checked, found or made. */
+.twpa .twpa-item {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: center;
+	padding: 14px 24px;
+}
+
+.twpa .twpa-item + *,
+.twpa .twpa-field + .twpa-item,
+.twpa .twpa-reveal + .twpa-item,
+.twpa .twpa-panel__body + .twpa-item {
+	border-block-start: 1px solid var(--twpa-line-soft);
+}
+
+.twpa .twpa-item__text {
+	flex: 1 1 240px;
+	min-width: 0;
+}
+
+.twpa .twpa-item__text > * {
+	display: block;
+}
+
+.twpa .twpa-item__text > span {
+	color: var(--twpa-quiet);
+}
+
+.twpa .twpa-item--good > .twpa-icon {
+	color: var(--twpa-good);
+}
+
+.twpa .twpa-item--warn > .twpa-icon {
+	color: var(--twpa-warn);
+}
+
+.twpa .twpa-item--bad > .twpa-icon {
+	color: var(--twpa-bad);
+}
+
+.twpa .twpa-item--wait > .twpa-icon,
+.twpa .twpa-status--wait {
+	color: var(--twpa-quiet);
+}
+
+html:not(.js) .twpa .twpa-needs-js {
+	display: none;
+}
+
+/* 11. Tables and lists
+   ------------------------------------------------------------------------ */
+
+.twpa .twpa-table-wrap {
+	overflow-x: auto;
+}
+
+.twpa table.twpa-table {
+	width: 100%;
+	border: 0;
+	border-collapse: separate;
+	border-spacing: 0;
+	font-size: var(--twpa-text);
+	text-align: start;
+}
+
+.twpa .twpa-table th,
+.twpa .twpa-table td {
+	padding: 11px 12px;
+	border: 0;
+	border-block-start: 1px solid var(--twpa-line-soft);
+	font-size: inherit;
+	font-weight: 400;
+	line-height: 20px;
+	text-align: start;
+	vertical-align: middle;
+}
+
+.twpa .twpa-table :is(th, td):first-child {
+	padding-inline-start: 20px;
+}
+
+.twpa .twpa-table :is(th, td):last-child {
+	padding-inline-end: 20px;
+}
+
+.twpa .twpa-table :is(th, td):has(> .twpa-check) {
+	width: 1%;
+}
+
+.twpa .twpa-table thead th {
+	border: 0;
+	color: var(--twpa-quiet);
+}
+
+.twpa .twpa-table tbody th {
+	font-weight: 600;
+}
+
+.twpa .twpa-table .is-number {
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+}
+
+.twpa .twpa-table tbody tr:hover > * {
+	background: #fafafa;
+}
+
+.twpa .twpa-table tbody tr:has(.twpa-check:checked) > * {
+	background: var(--twpa-accent-tint);
+}
+
+.twpa .twpa-details {
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr);
+	gap: 8px 24px;
+	margin: 0;
+}
+
+.twpa .twpa-details dt {
+	margin: 0;
+	color: var(--twpa-quiet);
+	font-weight: 400;
+}
+
+.twpa .twpa-details dd {
+	margin: 0;
+	font-weight: 500;
+	overflow-wrap: anywhere;
+}
+
+.js .twpa .twpa-sortable > li > .twpa-sortable__label {
+	cursor: grab;
+}
+
+.twpa .twpa-facts {
+	margin: 0;
+	padding-inline-start: 18px;
+	list-style: disc;
+}
+
+.twpa .twpa-facts li {
+	margin: 0 0 6px;
+}
+
+.twpa .twpa-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+.twpa .twpa-stats > div {
+	padding: 18px 24px;
+}
+
+.twpa .twpa-stats > div + div {
+	border-inline-start: 1px solid var(--twpa-line-soft);
+}
+
+.twpa .twpa-stats dt {
+	color: var(--twpa-quiet);
+	font-weight: 400;
+}
+
+.twpa .twpa-stats dd {
+	margin: 2px 0 0;
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 32px;
+}
+
+.twpa .twpa-code {
+	margin: 0;
+	padding: 14px 16px;
+	overflow-x: auto;
+	border-radius: var(--twpa-radius);
+	background: #23282d;
+	color: #f0f0f1;
+	font-family: var(--twpa-mono);
+	font-size: var(--twpa-text-s);
+	line-height: 1.6;
+	white-space: pre;
+	tab-size: 4;
+}
+
+.twpa .twpa-code code {
+	padding: 0;
+	background: none;
+	color: inherit;
+}
+
+.twpa .twpa-disclosure {
+	border-block-start: 1px solid var(--twpa-line-soft);
+}
+
+.twpa .twpa-disclosure:first-child {
+	border-block-start: 0;
+}
+
+.twpa .twpa-disclosure > summary {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 24px;
+	font-weight: 600;
+	list-style: none;
+	cursor: pointer;
+}
+
+.twpa .twpa-disclosure > summary::-webkit-details-marker {
+	display: none;
+}
+
+.twpa .twpa-disclosure > summary::after {
+	content: "";
+	flex: none;
+	width: 7px;
+	height: 7px;
+	margin-inline-start: auto;
+	border: solid currentcolor;
+	border-width: 0 1.5px 1.5px 0;
+	transform: translateY(-2px) rotate(45deg);
+}
+
+.twpa .twpa-disclosure[open] > summary::after {
+	transform: translateY(2px) rotate(-135deg);
+}
+
+.twpa .twpa-disclosure > summary:focus-visible {
+	outline-offset: -2px;
+}
+
+.twpa .twpa-disclosure__body {
+	padding: 0 24px 18px;
+}
+
+/* 12. Overlays
+   ------------------------------------------------------------------------ */
+
+.twpa dialog.twpa-dialog,
+dialog.twpa.twpa-dialog {
+	width: min(480px, calc(100vw - 32px));
+	max-width: none;
+	max-height: calc(100vh - 64px);
+	margin: auto;
+	padding: 0;
+	overflow: auto;
+	border: 0;
+	border-radius: var(--twpa-radius-panel);
+	background: #fff;
+	box-shadow: var(--twpa-shadow-float);
+	color: var(--twpa-ink);
+}
+
+.twpa dialog.twpa-dialog--wide {
+	width: min(720px, calc(100vw - 32px));
+}
+
+.twpa-dialog::backdrop {
+	background: rgba(0, 0, 0, 0.45);
+}
+
+.twpa .twpa-dialog__head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 20px 24px 0;
+}
+
+.twpa .twpa-dialog__body {
+	padding: 8px 24px 0;
+}
+
+.twpa .twpa-dialog__foot {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	padding: 20px 24px;
+}
+
+.twpa .twpa-dropdown {
+	position: relative;
+	display: inline-block;
+}
+
+.twpa .twpa-dropdown__menu {
+	position: absolute;
+	z-index: 20;
+	inset-block-start: calc(100% + 4px);
+	inset-inline-start: 0;
+	min-width: 190px;
+	margin: 0;
+	padding: 6px;
+	border: 1px solid var(--twpa-line);
+	border-radius: 6px;
+	background: #fff;
+	box-shadow: var(--twpa-shadow-float);
+	list-style: none;
+}
+
+.twpa .twpa-dropdown__menu.is-end {
+	inset-inline: auto 0;
+}
+
+.twpa .twpa-dropdown__menu li {
+	margin: 0;
+}
+
+.twpa .twpa-dropdown__menu a,
+.twpa .twpa-dropdown__menu button {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	min-height: 34px;
+	margin: 0;
+	padding: 4px 10px;
+	border: 0;
+	border-radius: var(--twpa-radius);
+	background: none;
+	color: var(--twpa-ink);
+	font: inherit;
+	text-align: start;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.twpa .twpa-dropdown__menu :is(a, button):hover {
+	background: var(--twpa-hover);
+}
+
+.twpa .twpa-dropdown__menu .is-danger {
+	color: var(--twpa-bad);
+}
+
+.twpa .twpa-dropdown__line {
+	margin-block: 6px !important;
+	border-block-start: 1px solid var(--twpa-line-soft);
+}
+
+.twpa.twpa-tip {
+	position: fixed;
+	z-index: 100101;
+	max-width: 240px;
+	padding: 6px 10px;
+	border-radius: var(--twpa-radius);
+	background: var(--twpa-ink);
+	color: #fff;
+	font-size: var(--twpa-text-s);
+	line-height: 1.45;
+	pointer-events: none;
+}
+
+/* 13. Sorting and repeating
+   ------------------------------------------------------------------------ */
+
+.twpa .twpa-sortable {
+	position: relative;
+	max-width: 760px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.twpa .twpa-sortable > li {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	margin: 0;
+	padding: 5px 6px 5px 10px;
+	border: 1px solid var(--twpa-line);
+	border-radius: var(--twpa-radius);
+	background: #fff;
+}
+
+.twpa .twpa-sortable.is-sorting > li {
+	transition: transform 0.18s cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* The row in the hand follows the pointer, so without a transition. */
+.twpa .twpa-sortable.is-sorting > li.is-dragging {
+	position: relative;
+	z-index: 2;
+	border-color: var(--twpa-accent);
+	box-shadow: var(--twpa-shadow-float);
+	transition: none;
+}
+
+/* Where it lands. */
+.twpa .twpa-sortable.is-sorting::before {
+	content: "";
+	position: absolute;
+	inset-inline: 0;
+	inset-block-start: 0;
+	box-sizing: border-box;
+	height: var(--twpa-slot-height);
+	border: 1px dashed var(--twpa-accent-line);
+	border-radius: var(--twpa-radius);
+	background: var(--twpa-accent-tint);
+	transform: translateY(var(--twpa-slot-top));
+}
+
+.twpa-is-dragging,
+.twpa-is-dragging * {
+	cursor: grabbing !important;
+	-webkit-user-select: none !important;
+	user-select: none !important;
+}
+
+.twpa .twpa-sortable__handle {
+	display: none;
+	flex: none;
+	color: var(--twpa-quiet);
+	cursor: grab;
+	touch-action: none;
+}
+
+.js .twpa .twpa-sortable__handle {
+	display: block;
+}
+
+.twpa .twpa-sortable__label {
+	flex: 1;
+	min-width: 0;
+	font-weight: 500;
+	overflow-wrap: anywhere;
+}
+
+.twpa .twpa-sortable .twpa-input {
+	flex: 1;
+	max-width: none;
+	height: 34px;
+	min-height: 34px;
+}
+
+.twpa .twpa-sortable__moves {
+	display: none;
+	flex: none;
+}
+
+.js .twpa .twpa-sortable__moves {
+	display: flex;
+}
+
+.twpa .twpa-sortable .twpa-button:disabled {
+	background: none;
+	color: #a0a0a0;
+}
+
+/* Rows of fields with the names of the columns above them. Every row has a
+   handle before its fields and buttons after them; the head leaves that room. */
+.twpa .twpa-rows {
+	min-width: 0;
+}
+
+.twpa .twpa-rows__head {
+	display: none;
+}
+
+.twpa .twpa-rows > .twpa-sortable {
+	gap: 0;
+	max-width: none;
+}
+
+/* The buttons stay beside the fields when an error stands under those. */
+.twpa .twpa-rows > .twpa-sortable > li {
+	align-items: flex-start;
+	min-height: 0;
+	padding: 6px 12px 6px 16px;
+	border-width: 0 0 1px;
+	border-color: var(--twpa-line-soft);
+	border-radius: 0;
+}
+
+.twpa .twpa-rows__fields {
+	display: grid;
+	flex: 1 1 auto;
+	grid-template-columns: var(--twpa-columns);
+	gap: 4px 8px;
+	align-items: start;
+	min-width: 0;
+}
+
+.twpa .twpa-rows__field {
+	min-width: 0;
+}
+
+.twpa .twpa-rows__field > label {
+	display: block;
+}
+
+.twpa .twpa-rows__field .twpa-group {
+	max-width: none;
+}
+
+.twpa .twpa-rows__field .twpa-error {
+	margin-block: 4px;
+}
+
+.twpa .twpa-rows__foot {
+	padding: 12px 16px;
+}
+
+@media (min-width: 783px) {
+
+	.twpa .twpa-rows__head {
+		display: grid;
+		grid-template-columns: var(--twpa-columns);
+		gap: 8px;
+		padding-block: 10px 8px;
+		padding-inline: 16px calc(var(--twpa-control-small) + 20px);
+		border-block-end: 1px solid var(--twpa-line-soft);
+		color: var(--twpa-quiet);
+		font-size: var(--twpa-text-s);
+		font-weight: 600;
+	}
+
+	/* The handle and the arrows are only there with the script. */
+	.js .twpa .twpa-rows:not(.twpa-rows--fixed) > .twpa-rows__head {
+		padding-inline: 42px calc(3 * var(--twpa-control-small) + 28px);
+	}
+
+	.twpa .twpa-rows:has(> .twpa-sortable:empty) > .twpa-rows__head {
+		display: none;
+	}
+
+	.twpa .twpa-rows__field .twpa-label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.twpa .twpa-rows .twpa-sortable__handle {
+		margin-block-start: 8px;
+	}
+
+	.twpa .twpa-rows__field input.twpa-check {
+		margin-block-start: 8px;
+	}
+}
+
+/* 14. Helpers
+   ------------------------------------------------------------------------ */
+
+.twpa .twpa-stack {
+	display: flex;
+	flex-direction: column;
+	gap: var(--twpa-4);
+	min-width: 0;
+}
+
+.twpa .twpa-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+}
+
+.twpa .twpa-hidden-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	border: 0;
+	white-space: nowrap;
+}
+
+/* Compact: a class of the page, or of a part of it, for many settings.
+   ------------------------------------------------------------------------ */
+
+.twpa-compact .twpa-panel > .twpa-field,
+.twpa-compact .twpa-panel > .twpa-reveal > .twpa-field,
+.twpa-compact .twpa-item,
+.twpa-compact .twpa-disclosure > summary {
+	padding-block: 12px;
+}
+
+.twpa-compact .twpa-panel__head {
+	padding: 12px 16px 10px;
+}
+
+.twpa-compact .twpa-panel__body {
+	gap: 12px;
+	padding-block: 14px;
+}
+
+.twpa-compact .twpa-panel__foot {
+	padding-block: 10px;
+}
+
+.twpa-compact .twpa-label {
+	margin-block-end: 4px;
+}
+
+.twpa-compact .twpa-help {
+	max-width: 80ch;
+	margin-block-start: 4px;
+}
+
+.twpa-compact .twpa-choice__text small {
+	max-width: 80ch;
+}
+
+.twpa-compact .twpa-choices:not(.twpa-choices--columns) {
+	flex-flow: row wrap;
+	gap: 8px 24px;
+}
+
+.twpa-compact .twpa-cards .twpa-choice {
+	padding: 10px 14px;
+}
+
+@media (min-width: 783px) {
+
+	.twpa.twpa-compact,
+	.twpa .twpa-compact {
+		--twpa-control: 36px;
+	}
+
+	/* In line with the fields. */
+	.twpa-compact .twpa-panel__head {
+		padding-inline: 24px;
+	}
+}
+
+/* The label and the help on one side, one control on the other. A long text and a field as wide as the page stay under them. */
+@media (min-width: 1100px) {
+
+	.twpa-compact .twpa-panel > .twpa-field:has(> label.twpa-label):not(:has(> textarea, > .twpa-input--full, > :not(.twpa-label, .twpa-help, .twpa-error) ~ :not(.twpa-label, .twpa-help, .twpa-error))),
+	.twpa-compact .twpa-panel > .twpa-reveal > .twpa-field:has(> label.twpa-label):not(:has(> textarea, > .twpa-input--full, > :not(.twpa-label, .twpa-help, .twpa-error) ~ :not(.twpa-label, .twpa-help, .twpa-error))) {
+		display: grid;
+		grid-template-rows: auto 1fr auto;
+		grid-template-columns: minmax(0, 1fr) 320px;
+		column-gap: 32px;
+	}
+
+	.twpa-compact .twpa-panel > .twpa-field:has(> label.twpa-label):not(:has(> textarea, > .twpa-input--full, > :not(.twpa-label, .twpa-help, .twpa-error) ~ :not(.twpa-label, .twpa-help, .twpa-error))) > .twpa-label,
+	.twpa-compact .twpa-panel > .twpa-reveal > .twpa-field:has(> label.twpa-label):not(:has(> textarea, > .twpa-input--full, > :not(.twpa-label, .twpa-help, .twpa-error) ~ :not(.twpa-label, .twpa-help, .twpa-error))) > .twpa-label {
+		grid-column: 1;
+		margin-block-end: 0;
+	}
+
+	.twpa-compact .twpa-panel > .twpa-field:has(> label.twpa-label):not(:has(> textarea, > .twpa-input--full, > :not(.twpa-label, .twpa-help, .twpa-error) ~ :not(.twpa-label, .twpa-help, .twpa-error))) > .twpa-help,
+	.twpa-compact .twpa-panel > .twpa-reveal > .twpa-field:has(> label.twpa-label):not(:has(> textarea, > .twpa-input--full, > :not(.twpa-label, .twpa-help, .twpa-error) ~ :not(.twpa-label, .twpa-help, .twpa-error))) > .twpa-help {
+		grid-row: 2;
+		grid-column: 1;
+		margin-block-start: 2px;
+	}
+
+	.twpa-compact .twpa-panel > .twpa-field:has(> label.twpa-label):not(:has(> textarea, > .twpa-input--full, > :not(.twpa-label, .twpa-help, .twpa-error) ~ :not(.twpa-label, .twpa-help, .twpa-error))) > .twpa-error,
+	.twpa-compact .twpa-panel > .twpa-reveal > .twpa-field:has(> label.twpa-label):not(:has(> textarea, > .twpa-input--full, > :not(.twpa-label, .twpa-help, .twpa-error) ~ :not(.twpa-label, .twpa-help, .twpa-error))) > .twpa-error {
+		grid-row: 3;
+		grid-column: 2;
+	}
+
+	.twpa-compact .twpa-panel > .twpa-field:has(> label.twpa-label):not(:has(> textarea, > .twpa-input--full, > :not(.twpa-label, .twpa-help, .twpa-error) ~ :not(.twpa-label, .twpa-help, .twpa-error))) > :not(.twpa-label, .twpa-help, .twpa-error),
+	.twpa-compact .twpa-panel > .twpa-reveal > .twpa-field:has(> label.twpa-label):not(:has(> textarea, > .twpa-input--full, > :not(.twpa-label, .twpa-help, .twpa-error) ~ :not(.twpa-label, .twpa-help, .twpa-error))) > :not(.twpa-label, .twpa-help, .twpa-error) {
+		grid-row: 1 / span 2;
+		grid-column: 2;
+		align-self: start;
+	}
+}
+
+/* 15. Small screens, contrast, motion
+   ------------------------------------------------------------------------ */
+
+@media (max-width: 1180px) {
+
+	.twpa .twpa-layout .twpa-board {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 960px) {
+
+	.twpa .twpa-board {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* The width where WordPress itself changes to touch. */
+@media (max-width: 782px) {
+
+	.twpa {
+		--twpa-control: 44px;
+		--twpa-control-small: 40px;
+		--twpa-text: 14px;
+	}
+
+	.twpa.twpa-page {
+		margin-inline-start: -10px;
+	}
+
+	.twpa .twpa-header {
+		padding: 16px 16px 14px;
+	}
+
+	.twpa .twpa-layout {
+		flex-direction: column;
+	}
+
+	.twpa .twpa-menu {
+		width: auto;
+		padding: 12px 16px;
+		border-inline-end: 0;
+		border-block-end: 1px solid var(--twpa-line);
+	}
+
+	.twpa .twpa-stepmenu {
+		width: auto;
+		padding: 12px 16px;
+		border-inline-end: 0;
+		border-block-end: 1px solid var(--twpa-line);
+	}
+
+	.twpa .twpa-stepmenu .twpa-steps {
+		display: none;
+	}
+
+	.twpa .twpa-stepmenu__phone {
+		display: block;
+	}
+
+	.twpa .twpa-stepmenu__phone .twpa-progress__bar {
+		height: 4px;
+		margin-block-start: 8px;
+	}
+
+	.twpa .twpa-item {
+		padding-inline: 16px;
+	}
+
+	.js .twpa .twpa-menu__toggle {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		width: 100%;
+		min-height: 44px;
+		margin: 0;
+		padding: 0 14px;
+		border: 1px solid var(--twpa-line-control);
+		border-radius: var(--twpa-radius);
+		background: #fff;
+		color: var(--twpa-ink);
+		font: inherit;
+		text-align: start;
+		cursor: pointer;
+	}
+
+	.twpa .twpa-menu__toggle .twpa-icon {
+		margin-inline-start: auto;
+	}
+
+	.twpa .twpa-menu__toggle[aria-expanded="true"] .twpa-icon {
+		transform: rotate(180deg);
+	}
+
+	.twpa .twpa-menu__pane {
+		padding-block: 0;
+	}
+
+	.js .twpa .twpa-menu__pane {
+		display: none;
+		padding-block-start: 12px;
+	}
+
+	.js .twpa .twpa-menu__pane.is-open {
+		display: block;
+	}
+
+	.twpa .twpa-menu__search {
+		margin: 0 0 6px;
+	}
+
+	.twpa .twpa-menu__search .twpa-input {
+		height: 44px;
+	}
+
+	.twpa .twpa-menu a {
+		min-height: 44px;
+		border-radius: var(--twpa-radius);
+	}
+
+	/* 16px: iOS zooms in on anything smaller. */
+	.twpa .twpa-input {
+		font-size: 16px;
+	}
+
+	.twpa .twpa-input:not(.twpa-input--small):not([type="color"]),
+	.twpa .twpa-group:not(.twpa-group--small),
+	.twpa .twpa-control-row > .twpa-input:not(.twpa-input--small) {
+		flex-basis: 100%;
+		max-width: none;
+	}
+
+	.twpa .twpa-group > .twpa-input:not(.twpa-input--small) {
+		flex-basis: 0;
+	}
+
+	.twpa .twpa-body {
+		padding: 20px 16px 28px;
+	}
+
+	.twpa .twpa-field,
+	.twpa .twpa-panel__body,
+	.twpa .twpa-panel__foot {
+		padding-inline: 16px;
+	}
+
+	.twpa .twpa-fold__head {
+		flex-wrap: wrap;
+		padding-inline: 16px 8px;
+	}
+
+	.twpa .twpa-fold__head > .twpa-field {
+		flex: 1 1 0;
+	}
+
+	/* Under the name */
+	.twpa .twpa-fold__status {
+		flex: 0 0 100%;
+		order: 1;
+		margin-block-start: -8px;
+		padding-block-end: 4px;
+		padding-inline-start: 56px;
+	}
+
+	.twpa .twpa-fold__settings {
+		padding-inline: 16px;
+	}
+
+	.twpa .twpa-rows > .twpa-sortable > li {
+		flex-wrap: wrap;
+		align-items: center;
+		padding: 12px 16px 6px;
+	}
+
+	.twpa .twpa-rows__fields {
+		flex-basis: 100%;
+		grid-template-columns: minmax(0, 1fr);
+		order: -1;
+		gap: 10px;
+	}
+
+	.twpa .twpa-rows__field .twpa-label {
+		margin-block-end: 2px;
+	}
+
+	.twpa .twpa-rows .twpa-sortable .twpa-input {
+		height: var(--twpa-control);
+	}
+
+	.twpa .twpa-savebar {
+		padding: 12px 16px;
+	}
+
+	.twpa .twpa-feature {
+		padding-inline: 16px;
+	}
+
+	.twpa input[type="checkbox"].twpa-check,
+	.twpa input[type="radio"].twpa-check {
+		width: 22px;
+		min-width: 22px;
+		height: 22px;
+		margin-block-start: 0;
+	}
+
+	.twpa input[type="checkbox"].twpa-switch {
+		width: 44px;
+		min-width: 44px;
+		height: 26px;
+		border-radius: 13px;
+	}
+
+	.twpa input[type="checkbox"].twpa-switch::before,
+	.twpa input[type="checkbox"].twpa-switch:checked::before {
+		inset-block-start: 4px;
+		inset-inline-start: 4px;
+		width: 16px;
+		height: 16px;
+	}
+
+	.twpa input[type="checkbox"].twpa-switch:checked::before {
+		inset-inline-start: 22px;
+	}
+
+	.twpa .twpa-stats > div + div {
+		border-inline-start: 0;
+		border-block-start: 1px solid var(--twpa-line-soft);
+	}
+
+	.twpa .twpa-stats {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (forced-colors: active) {
+
+	.twpa input[type="checkbox"].twpa-switch:checked,
+	.twpa input[type="checkbox"].twpa-check:checked,
+	.twpa input[type="radio"].twpa-check:checked {
+		background: Highlight;
+		forced-color-adjust: none;
+	}
+
+	.twpa .twpa-menu a[aria-current],
+	.twpa .twpa-steps--side [aria-current],
+	.twpa .twpa-tabs [aria-current],
+	.twpa .twpa-tabs [aria-selected="true"],
+	.twpa .twpa-segmented label:has(:checked) {
+		outline: 2px solid Highlight;
+		outline-offset: -2px;
+	}
+
+	.twpa .twpa-notice,
+	.twpa .twpa-badge,
+	.twpa .twpa-toast {
+		border: 1px solid;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.twpa *,
+	.twpa *::before,
+	.twpa *::after {
+		transition: none !important;
+	}
+
+	.twpa .twpa-spinner {
+		animation-duration: 3s;
+	}
+}
